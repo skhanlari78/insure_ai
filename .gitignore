@@ -21,3 +21,6 @@ vector_index/
 
 # Testing cache
 .pytest_cache/
+
+#Learning experiments
+/experiments/
