@@ -23,3 +23,18 @@ with source citations.
 ## Project Status
 
 Under development.
+
+## Implemented Features
+
+### PDF Document Ingestion
+
+- PDF text extraction using PyMuPDF
+- Page-level metadata preservation
+- File format and integrity validation
+- Password-protected document detection
+- Exception handling and application logging
+- Automated testing with Pytest
+
+## Run Tests
+
+python -m pytest -v
