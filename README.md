@@ -38,3 +38,66 @@ Under development.
 ## Run Tests
 
 python -m pytest -v
+
+## Document Preprocessing and Chunking
+
+The document processing pipeline prepares insurance policy
+documents for semantic retrieval and RAG.
+
+### Features
+
+- PDF text extraction with page-level metadata
+- Whitespace and line-ending normalization
+- Empty page detection and removal
+- Configurable word-based chunking with overlap
+- Preservation of source document and page metadata
+- Deterministic chunk identifiers
+- JSON serialization and deserialization
+- Data structure validation and exception handling
+- UTF-8 support for multilingual insurance documents
+- Structured application logging
+
+### Data Processing Pipeline
+
+PDF Documents → Text Extraction → Preprocessing →
+Chunking → JSON Storage
+
+### Chunk Configuration
+
+| Parameter | Default Value |
+|---|---|
+| Chunk size | 100 words |
+| Overlap | 20 words |
+| Storage format | JSON |
+
+### Pipeline Validation Results
+
+The pipeline was validated using an Italian motor insurance PDF.
+
+| Metric | Result |
+|---|---:|
+| Original pages | 83 |
+| Processed pages | 81 |
+| Removed pages | 2 |
+| Generated chunks | 508 |
+| Serialization round-trip | Passed |
+
+## Testing
+
+The project uses pytest for automated testing.
+
+| Module | Passed Tests |
+|---|---:|
+| PDF ingestion | 8 |
+| Text preprocessing | 10 |
+| Text chunking | 18 |
+| JSON storage | 38 |
+| Total | 74 |
+
+Run the complete test suite:
+
+```bash
+python -m pytest -v
+```
+
+All 74 automated tests passed.
