@@ -101,3 +101,58 @@ python -m pytest -v
 ```
 
 All 74 automated tests passed.
+
+## Semantic Search and Vector Retrieval
+
+InsureAI implements multilingual semantic document retrieval
+using pretrained transformer embeddings and FAISS.
+
+### Features
+
+- Multilingual sentence embeddings
+- CPU-based model inference
+- Batch embedding generation
+- L2 vector normalization
+- Cosine similarity through inner product search
+- FAISS vector indexing
+- Top-k semantic retrieval
+- Source metadata preservation
+- Persistent vector index
+- Cross-lingual English and Italian retrieval
+
+### Embedding Configuration
+
+| Parameter | Value |
+|---|---|
+| Model | paraphrase-multilingual-MiniLM-L12-v2 |
+| Embedding dimension | 384 |
+| Maximum sequence length | 128 tokens |
+| Chunk size used | 50 words |
+| Chunk overlap used | 10 words |
+| Generated embeddings | 989 |
+| Index type | FAISS IndexFlatIP |
+| Similarity metric | Cosine similarity |
+
+### Chunk Optimization
+
+The initial configuration resulted in 88.58% of document
+chunks exceeding the embedding model's token limit.
+
+Reducing the chunk size from 100 to 50 words eliminated
+token truncation for the evaluated insurance document.
+
+### Current Limitations
+
+- Retrieval relevance is not guaranteed for every query.
+- Word-based chunking may exceed the token limit on other documents.
+- The index must be rebuilt when documents or the embedding model change.
+
+### Testing
+
+The project currently contains 83 passing automated tests.
+
+Run the test suite:
+
+```bash
+python -m pytest -v
+```

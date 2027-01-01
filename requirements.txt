@@ -1,2 +1,5 @@
 PyMuPDF==2.3
 pytest==9.2.0
+sentence-transformers
+numpy
+faiss-cpu
