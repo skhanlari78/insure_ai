@@ -19,7 +19,7 @@ def main():
     pages = load_pdf("data/raw/groupama_auto.pdf")
     processed_pages = preprocess_pages(pages)
 
-    chunks = chunk_pages(processed_pages, chunk_size=100, overlap=20)
+    chunks = chunk_pages(processed_pages, chunk_size=50, overlap=10)
 
     output_path = "data/processed/groupama_auto_chunks.json"
 
